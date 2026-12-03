@@ -1,0 +1,22 @@
+name: Public code safety check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check-public.py
+      - name: JavaScript syntax check
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          src = Path('index.html').read_text()
+          Path('/tmp/viewer.js').write_text(re.search(r'<script>\s*(.*?)</script>', src, re.S).group(1))
+          PY
+          node --check /tmp/viewer.js
+          node --check sw.js

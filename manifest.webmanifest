@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "포산공장 공정지도",
-  "short_name": "포산공정",
+  "name": "공정지도",
+  "short_name": "공정지도",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
